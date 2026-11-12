@@ -1,5 +1,8 @@
 package br.edu.ifpe.oxefood_api_douglas.api.acesso;
 
+import org.hibernate.annotations.SQLRestriction;
+import org.springframework.security.core.GrantedAuthority;
+
 import br.edu.ifpe.oxefood_api_douglas.util.EntidadeNegocio;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -8,8 +11,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.SQLRestriction;
-import org.springframework.security.core.GrantedAuthority;
 
 @Entity
 @Table(name = "Perfil")
@@ -20,9 +21,9 @@ import org.springframework.security.core.GrantedAuthority;
 @NoArgsConstructor
 public class Perfil extends EntidadeNegocio implements GrantedAuthority {
 
-    public static final String ROLE_CLIENTE = "CLIENTE";
-    public static final String ROLE_FUNCIONARIO_ADMIN = "ROLE_FUNCIONARIO_ADMIN"; // READ, DELETE, WRITE, UPDATE.
-    public static final String ROLE_FUNCIONARIO_USER = "ROLE_FUNCIONARIO_USER"; // READ, WRITE, UPDATE.
+   public static final String ROLE_CLIENTE = "CLIENTE";
+   public static final String ROLE_FUNCIONARIO_ADMIN = "ROLE_FUNCIONARIO_ADMIN"; // READ, DELETE, WRITE, UPDATE.
+   public static final String ROLE_FUNCIONARIO_USER = "ROLE_FUNCIONARIO_USER"; // READ, WRITE, UPDATE.
 
     @Column
     private String nome;

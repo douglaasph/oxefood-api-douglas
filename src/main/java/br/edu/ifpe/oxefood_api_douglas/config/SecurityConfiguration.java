@@ -3,6 +3,7 @@ package br.edu.ifpe.oxefood_api_douglas.config;
 import java.util.Arrays;
 import java.util.List;
 
+import br.edu.ifpe.oxefood_api_douglas.api.acesso.Perfil;
 import br.edu.ifpe.oxefood_api_douglas.api.seguranca.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -41,8 +42,29 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(authorize -> authorize
 
                         .requestMatchers(HttpMethod.POST, "/api/cliente").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/funcionario").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth").permitAll()
 
+                        .requestMatchers(HttpMethod.GET, "/api/produto/").hasAnyAuthority(
+                            Perfil.ROLE_CLIENTE,
+                            Perfil.ROLE_FUNCIONARIO_ADMIN,
+                            Perfil.ROLE_FUNCIONARIO_USER
+                        ) //Consulta de produto
+
+                        .requestMatchers(HttpMethod.POST, "/api/produto").hasAnyAuthority(
+                            Perfil.ROLE_FUNCIONARIO_ADMIN,
+                            Perfil.ROLE_FUNCIONARIO_USER
+                        ) //Cadastro de produto
+
+                        .requestMatchers(HttpMethod.PUT, "/api/produto/*").hasAnyAuthority(
+                           Perfil.ROLE_FUNCIONARIO_ADMIN,
+                           Perfil.ROLE_FUNCIONARIO_USER
+                        ) //Alteração de produto
+                  
+                        .requestMatchers(HttpMethod.DELETE, "/api/produto/*").hasAnyAuthority(
+                           Perfil.ROLE_FUNCIONARIO_ADMIN
+                        ) //Exclusão de produto
+                        
                         .requestMatchers(HttpMethod.GET, "/api-docs/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/swagger-ui/*").permitAll()
 

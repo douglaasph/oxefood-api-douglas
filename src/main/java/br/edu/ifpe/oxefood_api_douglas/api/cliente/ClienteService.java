@@ -6,6 +6,8 @@ import br.edu.ifpe.oxefood_api_douglas.api.acesso.Perfil;
 import br.edu.ifpe.oxefood_api_douglas.api.acesso.PerfilRepository;
 import br.edu.ifpe.oxefood_api_douglas.api.acesso.Usuario;
 import br.edu.ifpe.oxefood_api_douglas.api.acesso.UsuarioService;
+import br.edu.ifpe.oxefood_api_douglas.util.EmailSender;
+
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
@@ -16,12 +18,19 @@ public class ClienteService {
     private final ClienteRepository repository;
     private final UsuarioService usuarioService;
     private final PerfilRepository perfilUsuarioRepository;
+    private final EmailSender emailSender;
 
 
-    public ClienteService(ClienteRepository repository, UsuarioService usuarioService, PerfilRepository perfilUsuarioRepository) {
+    public ClienteService(
+        ClienteRepository repository,
+        UsuarioService usuarioService,
+        PerfilRepository perfilUsuarioRepository,
+        EmailSender emailSender
+    ) {
         this.repository = repository;
         this.usuarioService = usuarioService;
         this.perfilUsuarioRepository = perfilUsuarioRepository;
+        this.emailSender = emailSender;
     }
 
     public Cliente build(ClienteDTO dto) {
@@ -48,7 +57,7 @@ public class ClienteService {
     }
 
     @Transactional
-    public Cliente cadastrar(ClienteDTO dto) {
+    public Cliente cadastrar(ClienteDTO dto, Usuario usuarioLogado) {
 
         Cliente cliente = build(dto);
 
@@ -59,8 +68,12 @@ public class ClienteService {
             perfilUsuarioRepository.save(perfil);
         }
 
+        cliente.setCriadoPor(usuarioLogado.getId());
         cliente.setHabilitado(true);
-        return repository.save(cliente);
+        
+        Cliente clienteSalvo = repository.save(cliente);
+        emailSender.enviarEmailConfirmacaoCadastroCliente(clienteSalvo);
+        return clienteSalvo;
     }
 
     public List<Cliente> listar() {
@@ -72,10 +85,13 @@ public class ClienteService {
     }
 
     @Transactional
-    public Cliente atualizar(ClienteDTO dto) {
+    public Cliente atualizar(ClienteDTO dto, Usuario usuarioLogado) {
+
         Cliente cliente = build(dto);
+        cliente.setUltimaModificacaoPor(usuarioLogado.getId());
         return repository.save(cliente);
     }
+
 
     @Transactional
    public void remover(Long id) {
