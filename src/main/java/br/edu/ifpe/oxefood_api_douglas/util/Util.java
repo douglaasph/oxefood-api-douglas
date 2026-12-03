@@ -9,7 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 public class Util {
 
-    public static final String LOCAL_ARMAZENAMENTO_IMAGENS = "/home/douglas/git/oxefood-web-2026/public/";
+    public static final String LOCAL_ARMAZENAMENTO_IMAGENS = "C:/Users/dougl/OneDrive/Área de Trabalho/oxefood/oxefood-web-douglas/public/";
 
     public static String fazerUploadImagem(MultipartFile imagem) {
 

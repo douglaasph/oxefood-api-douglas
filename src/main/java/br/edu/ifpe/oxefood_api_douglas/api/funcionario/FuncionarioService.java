@@ -73,7 +73,7 @@ public class FuncionarioService {
     }
 
     @Transactional
-    public Funcionario cadastrar(FuncionarioDTO dto) {
+    public Funcionario cadastrar(FuncionarioDTO dto, Usuario usuarioLogado) {
 
         Funcionario funcionario = build(dto);
 
@@ -84,6 +84,7 @@ public class FuncionarioService {
             perfilUsuarioRepository.save(perfil);
         }
 
+        funcionario.setCriadoPor(usuarioLogado);
         funcionario.setHabilitado(true);
         return repository.save(funcionario);
     }
@@ -99,9 +100,10 @@ public class FuncionarioService {
     }
 
     @Transactional
-    public Funcionario atualizar(FuncionarioDTO dto) {
+    public Funcionario atualizar(FuncionarioDTO dto, Usuario usuarioLogado) {
 
         Funcionario funcionario = build(dto);
+        funcionario.setUltimaModificacaoPor(usuarioLogado);
         return repository.save(funcionario);
     }
 

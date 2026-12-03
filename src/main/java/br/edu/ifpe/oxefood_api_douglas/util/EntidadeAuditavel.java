@@ -10,6 +10,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import br.edu.ifpe.oxefood_api_douglas.api.acesso.Usuario;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -39,11 +40,11 @@ public abstract class EntidadeAuditavel extends EntidadeNegocio {
     @CreatedBy
     @ManyToOne
     @JoinColumn
-    private Long criadoPor; // Id do usuário que o criou
+    private Usuario criadoPor;
 
     @LastModifiedBy
     @ManyToOne
     @JoinColumn
-    private Long ultimaModificacaoPor; // Id do usuário que fez a última alteração
+    private Usuario ultimaModificacaoPor;
 
 }

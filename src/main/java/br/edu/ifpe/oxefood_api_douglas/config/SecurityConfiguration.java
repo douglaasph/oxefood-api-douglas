@@ -42,6 +42,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(authorize -> authorize
 
                         .requestMatchers(HttpMethod.POST, "/api/cliente").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/empresa").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/funcionario").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth").permitAll()
 

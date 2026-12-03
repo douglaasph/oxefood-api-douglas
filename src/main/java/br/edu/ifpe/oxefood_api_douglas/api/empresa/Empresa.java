@@ -1,11 +1,11 @@
 package br.edu.ifpe.oxefood_api_douglas.api.empresa;
 
+import br.edu.ifpe.oxefood_api_douglas.api.acesso.Usuario;
 import br.edu.ifpe.oxefood_api_douglas.util.EntidadeAuditavel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -13,12 +13,17 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name= "Empresa")
+@Table(name = "Empresa")
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class Empresa extends EntidadeAuditavel {
+
+    @OneToOne
+    @JoinColumn(nullable = false)
+    private Usuario usuario;
+
     @Column
     private String site;
 
@@ -39,4 +44,7 @@ public class Empresa extends EntidadeAuditavel {
 
     @Column
     private String foneAlternativo;
+
+    @Column
+    private String logo;
 }

@@ -2,6 +2,7 @@ package br.edu.ifpe.oxefood_api_douglas.api.produto;
 
 import java.util.List;
 
+import br.edu.ifpe.oxefood_api_douglas.api.acesso.Usuario;
 import br.edu.ifpe.oxefood_api_douglas.api.categoria_produto.CategoriaProdutoRepository;
 import br.edu.ifpe.oxefood_api_douglas.util.Util;
 import org.springframework.stereotype.Service;
@@ -40,12 +41,14 @@ public class ProdutoService {
     }
 
     @Transactional
-    public Produto cadastrar(ProdutoDTO dto) {
+    public Produto cadastrar(ProdutoDTO dto, Usuario usuarioLogado) {
         Produto produto = build(dto);
 
         if (produto.getValorUnitario() < 10) {
             throw new ProdutoException(ProdutoException.MSG_VALOR_MINIMO_PRODUTO);
         }
+
+        produto.setCriadoPor(usuarioLogado);
         return repository.save(produto);
     }
 
@@ -58,8 +61,9 @@ public class ProdutoService {
     }
 
     @Transactional 
-    public Produto atualizar(ProdutoDTO dto) {
+    public Produto atualizar(ProdutoDTO dto, Usuario usuarioLogado) {
         Produto produto = build(dto);
+        produto.setUltimaModificacaoPor(usuarioLogado);
         return repository.save(produto);
     }
 

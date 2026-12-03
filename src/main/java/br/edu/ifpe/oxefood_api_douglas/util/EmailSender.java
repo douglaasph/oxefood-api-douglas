@@ -15,6 +15,7 @@ import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
 import br.edu.ifpe.oxefood_api_douglas.api.cliente.Cliente;
+import br.edu.ifpe.oxefood_api_douglas.api.empresa.Empresa;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
@@ -52,6 +53,16 @@ public class EmailSender {
         params.setVariable("cliente", cliente);
 
         this.sendMailTemplate("bem_vindo_cliente.html", cliente.getUsuario().getUsername(), assuntoEmail, params);
+    }
+
+    public void enviarEmailConfirmacaoCadastroEmpresa(Empresa empresa) {
+
+        String assuntoEmail = "Bem vindo ao nosso aplicativo";
+
+        Context params = new Context();
+        params.setVariable("empresa", empresa);
+
+        this.sendMailTemplate("bem_vindo_empresa.html", empresa.getUsuario().getUsername(), assuntoEmail, params);
     }
 
     @Async
