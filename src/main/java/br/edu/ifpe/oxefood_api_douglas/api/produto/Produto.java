@@ -4,9 +4,6 @@ import br.edu.ifpe.oxefood_api_douglas.api.categoria_produto.CategoriaProduto;
 import br.edu.ifpe.oxefood_api_douglas.util.EntidadeAuditavel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -41,4 +38,8 @@ public class Produto extends EntidadeAuditavel {
 
     @Column
     private Integer tempoEntregaMaximo;
+
+    @Column
+    private String imagem;
+
 }
